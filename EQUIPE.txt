@@ -36,7 +36,7 @@ Integrante 2:
     * Banco de dados e infraestrutura: Docker Compose (PostgreSQL 16) e
       migrations Flyway (V1__criar_tabelas.sql e V2__popular_dados_iniciais.sql).
 
-* RAFAEL CALISTO OLIVEIRA DA SILVA (Matrícula: 606478):
+* RAFAEL LUCENA BARBOSA MOURA (Matrícula: 536205):
   - Testes e Diagrama de Classes UML:
     * Testes unitários das regras e pilares de POO (DominioPooTest) e testes de
       integração ponta a ponta com Flyway e banco em memória (BancoIntegrationTest).

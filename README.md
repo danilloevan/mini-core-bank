@@ -36,4 +36,3 @@ Acesse o **Swagger UI** em: **http://localhost:8080/swagger-ui.html**
 - [Manual de Execução e Roteiro de Testes](MANUAL_EXECUCAO.md)
 - [Identificação da Equipe e Mapeamento de Implementação](EQUIPE.txt)
 - [Diagrama de Classes UML (Vetorial SVG)](docs/diagrama-classes.svg)
-- [Auditoria dos Critérios de POO do Edital](docs/AUDITORIA_CRITERIOS_POO.md)
