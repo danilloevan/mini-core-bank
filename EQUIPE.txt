@@ -14,8 +14,8 @@ Integrante 1:
   orientada a objetos, regras de negócio, persistência JPA/Flyway e API REST).
 
 Integrante 2:
-- Nome Completo: RAFAEL CALISTO OLIVEIRA DA SILVA
-- Matrícula: 606478
+- Nome Completo: RAFAEL LUCENA BARBOSA MOURA
+- Matrícula: 536205
 - Papel na Equipe: Responsável por testar a aplicação e implementar o diagrama
   UML (testes automatizados, validação dos endpoints e documentação UML).
 
