@@ -33,6 +33,7 @@ Acesse o **Swagger UI** em: **http://localhost:8080/swagger-ui.html**
 
 ## Documentação do Projeto
 
+- [Checklist dos Requisitos Atendidos (PDF)](Checklist-dos-requisitos.pdf)
 - [Manual de Execução e Roteiro de Testes](MANUAL_EXECUCAO.md)
 - [Identificação da Equipe e Mapeamento de Implementação](EQUIPE.txt)
 - [Diagrama de Classes UML (Vetorial SVG)](docs/diagrama-classes.svg)
