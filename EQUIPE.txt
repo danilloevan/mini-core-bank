@@ -1,46 +1,26 @@
-==================================================================================
-UNIVERSIDADE FEDERAL DO CEARÁ (UFC) — INSTITUTO UFC VIRTUAL (IUVI)
-DISCIPLINA: SMD0017 - PROGRAMAÇÃO ORIENTADA A OBJETOS
-PROFESSOR: GILVAN MAIA
-TRABALHO FINAL: MINI CORE BANK (SISTEMA BANCÁRIO EM JAVA 21 + SPRING BOOT 3)
-==================================================================================
+Universidade Federal do Ceará (UFC) - Instituto UFC Virtual (IUVI)
+Disciplina: SMD0017 - Programação Orientada a Objetos
+Professor: Gilvan Maia
+Projeto: Mini Core Bank
 
-1. COMPONENTES DA EQUIPE
-----------------------------------------------------------------------------------
-Integrante 1:
-- Nome Completo: DANILLO EVANGELISTA CABRAL
-- Matrícula: 387967
-- Papel na Equipe: Responsável por implementar o projeto em Spring (modelagem
-  orientada a objetos, regras de negócio, persistência JPA/Flyway e API REST).
+Integrantes da equipe:
 
-Integrante 2:
-- Nome Completo: RAFAEL LUCENA BARBOSA MOURA
-- Matrícula: 536205
-- Papel na Equipe: Responsável por testar a aplicação e implementar o diagrama
-  UML (testes automatizados, validação dos endpoints e documentação UML).
+1. Danillo Evangelista Cabral - Matrícula: 387967
+   Papel: Desenvolvimento do back-end e banco de dados
 
+2. Rafael Lucena Barbosa Moura - Matrícula: 536205
+   Papel: Testes, diagrama de classes e documentação de uso
 
-2. MAPEAMENTO DE IMPLEMENTAÇÃO (QUEM IMPLEMENTOU O QUÊ)
-----------------------------------------------------------------------------------
-* DANILLO EVANGELISTA CABRAL (Matrícula: 387967):
-  - Implementação do projeto em Spring Boot 3 (Java 21):
-    * Hierarquias de domínio POO: Cliente (PessoaFisica, PessoaJuridica, Endereco),
-      Conta (ContaCorrente, ContaEmpresarial, Agencia, ChavePix) e Transacao
-      (TransacaoDeposito, TransacaoSaque, TransacaoPix, TransacaoTed, ComprovanteTransacao).
-    * Interfaces e Polimorfismo: CalculadoraTarifa (TarifaIsenta, TarifaFixa,
-      TarifaPercentual) e ExportadorExtrato (ExportadorExtratoTexto, ExportadorExtratoCsv).
-    * Camadas Spring: Repositories (Spring Data JPA), Services (ClienteService,
-      ContaService, TransacaoService), Controllers REST + Swagger/OpenAPI e
-      tratamento global de exceções (NegocioException, SaldoInsuficienteException,
-      GlobalExceptionHandler).
-    * Banco de dados e infraestrutura: Docker Compose (PostgreSQL 16) e
-      migrations Flyway (V1__criar_tabelas.sql e V2__popular_dados_iniciais.sql).
+Divisão das atividades:
 
-* RAFAEL LUCENA BARBOSA MOURA (Matrícula: 536205):
-  - Testes e Diagrama de Classes UML:
-    * Testes unitários das regras e pilares de POO (DominioPooTest) e testes de
-      integração ponta a ponta com Flyway e banco em memória (BancoIntegrationTest).
-    * Validação prática dos fluxos da API via Swagger UI / Postman.
-    * Implementação e documentação do Diagrama de Classes UML representando o
-      código-fonte entregue (docs/diagrama-classes.svg), além do apoio no
-      Manual de Execução (MANUAL_EXECUCAO.md).
+Danillo Evangelista Cabral (387967):
+- Modelagem das classes de domínio (Cliente, PessoaFisica, PessoaJuridica, Endereco, Conta, ContaCorrente, ContaEmpresarial, Agencia, ChavePix, Transacao e subclasses, ComprovanteTransacao).
+- Implementação do cálculo de tarifas (CalculadoraTarifa e implementações) e da exportação de extratos (ExportadorExtratoTexto e ExportadorExtratoCsv).
+- Criação dos repositórios JPA, services, controllers REST, DTOs e tratamento de exceções (NegocioException, SaldoInsuficienteException e GlobalExceptionHandler).
+- Configuração do Docker Compose (PostgreSQL) e scripts do Flyway (V1 e V2).
+
+Rafael Lucena Barbosa Moura (536205):
+- Escrita dos testes unitários de domínio (DominioPooTest) e testes de integração (BancoIntegrationTest).
+- Montagem da coleção do Postman e bateria de testes nas rotas da API via Postman e Swagger.
+- Elaboração do diagrama de classes UML (docs/diagrama-classes.svg).
+- Escrita do manual de execução (MANUAL_EXECUCAO.md) e revisão da documentação.

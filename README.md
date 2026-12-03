@@ -1,39 +1,41 @@
-# Mini Core Bank — Sistema Bancário Simplificado (POO UFC)
+# Mini Core Bank
 
-Projeto final da disciplina **SMD0017 — Programação Orientada a Objetos** (Universidade Federal do Ceará — Prof. Gilvan Maia).
+Trabalho final da disciplina de Programação Orientada a Objetos (SMD0017 - UFC), ministrada pelo Prof. Gilvan Maia.
 
-Esta aplicação implementa um núcleo bancário 100% síncrono utilizando **Java 21**, **Spring Boot 3**, **Spring Data JPA**, **PostgreSQL** e **Flyway Migrations**, com foco na aplicação clara dos pilares de **Orientação a Objetos**:
+O projeto consiste em uma API REST que simula operações básicas de um banco digital, desenvolvida com Java 21, Spring Boot 3, Spring Data JPA, PostgreSQL e Flyway.
 
-- **3 Hierarquias de Herança (`extends`):**
-  - `Cliente` (abstrata) $\rightarrow$ `PessoaFisica` e `PessoaJuridica`
-  - `Conta` (abstrata) $\rightarrow$ `ContaCorrente` e `ContaEmpresarial`
-  - `Transacao` (abstrata) $\rightarrow$ `TransacaoDeposito`, `TransacaoSaque`, `TransacaoPix` e `TransacaoTed`
-- **4 Tipos de Associações UML:**
-  - **Composição:** `Cliente *-- Endereco` e `Transacao *-- ComprovanteTransacao`
-  - **Agregação:** `Agencia o-- Conta`
-  - **Associação Simples:** `Conta --> Cliente`, `ChavePix --> Conta`, `Transacao --> Conta`
-  - **Dependência:** `Transacao ..> CalculadoraTarifa` e `ContaService ..> ExportadorExtrato`
-- **Polimorfismo, Classes Abstratas, Interfaces, Encapsulamento (`public`, `protected`, `private`) e Membros `static`**.
+## Funcionalidades
 
----
+- Cadastro e consulta de clientes Pessoa Física (PF) e Pessoa Jurídica (PJ)
+- Abertura de Conta Corrente (PF) e Conta Empresarial (PJ), vinculadas a uma agência
+- Cadastro e listagem de chaves PIX por conta
+- Operações de depósito, saque (respeitando o limite diário de cada tipo de conta), PIX e TED
+- Cálculo de tarifas conforme a operação e o perfil do cliente (PF isento no PIX, PJ com tarifa percentual e TED com tarifa fixa)
+- Consulta de histórico de transações e exportação do extrato em texto ou CSV
 
-## Execução Rápida
+## Como executar
 
+Pré-requisitos: Java 21, Maven e Docker.
+
+1. Suba o container do PostgreSQL:
 ```bash
-# 1. Subir o banco PostgreSQL
 docker compose up -d
+```
 
-# 2. Iniciar a aplicação (o Flyway cria as tabelas em V1 e já popula os dados iniciais em V2)
+2. Inicie a aplicação (o Flyway cria as tabelas e já insere clientes e contas iniciais para facilitar os testes):
+```bash
 mvn spring-boot:run
 ```
 
-Acesse o **Swagger UI** em: **http://localhost:8080/swagger-ui.html**
+Com a API rodando em `http://localhost:8080`, os endpoints podem ser testados pelo Swagger (`http://localhost:8080/swagger-ui.html`) ou importando a coleção `Mini Core Bank.postman_collection.json` no Postman.
 
----
+Para rodar os testes automatizados (usa banco H2 em memória, sem precisar do Docker):
+```bash
+mvn test
+```
 
-## Documentação do Projeto
+## Arquivos da entrega
 
-- [Checklist dos Requisitos Atendidos (PDF)](Checklist-dos-requisitos.pdf)
-- [Manual de Execução e Roteiro de Testes](MANUAL_EXECUCAO.md)
-- [Identificação da Equipe e Mapeamento de Implementação](EQUIPE.txt)
-- [Diagrama de Classes UML (Vetorial SVG)](docs/diagrama-classes.svg)
+- [MANUAL_EXECUCAO.md](MANUAL_EXECUCAO.md) - instruções detalhadas de execução e roteiro de testes
+- [EQUIPE.txt](EQUIPE.txt) - identificação da dupla e divisão das tarefas
+- [docs/diagrama-classes.svg](docs/diagrama-classes.svg) - diagrama de classes UML do sistema
