@@ -21,11 +21,13 @@ O banco foi mapeado na porta `5433` (`localhost:5433`) para evitar conflito caso
 
 Caso necessário no arquivo docker-compose.yml, na `linha 10` a porta pode ser alterada trocando `5433` por outra porta disponível.
 
-2. Em seguida, inicie a aplicação Spring Boot:
+2. Em seguida, inicie a aplicação Spring Boot pelo terminal:
 
 ```bash
 mvn spring-boot:run
 ```
+
+*(Caso prefira rodar pelo **Eclipse**, importe a pasta via `File -> Import -> Maven -> Existing Maven Projects` e execute `MiniCoreBankApplication.java` com `Run As -> Java Application`).*
 
 A API ficará disponível em `http://localhost:8080`.
 
@@ -54,7 +56,7 @@ Sugestão de ordem para testar os fluxos principais:
 3. **Saque via ATM** (`POST /api/transacoes/saque`): saca R$ 200,00 da conta 1, verificando o saldo e o limite diário da conta.
 4. **Transferência PIX PF** (`POST /api/transacoes/pix`): transfere R$ 250,00 da conta 1 (PF) para a chave `joao.souza@email.com` com isenção de tarifa.
 5. **Transferência PIX PJ** (`POST /api/transacoes/pix`): transfere R$ 1.000,00 da conta 3 (PJ) para a chave `12345678909`, aplicando a tarifa de 1% para pessoa jurídica (R$ 10,00, respeitando o teto de R$ 50,00).
-6. **Transferência PIX sem saldo** (`POST /api/transacoes/pix`): tenta transferir um valor acima do saldo disponível na conta 2, retornando erro HTTP 422 (`SALDO_INSUFICIENTE`).
+6. **Transferência PIX sem saldo** (`POST /api/transacoes/pix`): tenta transferir um valor acima do saldo disponível na conta 3, retornando erro HTTP 422 (`SALDO_INSUFICIENTE`).
 7. **Transferência TED** (`POST /api/transacoes/ted`): transfere R$ 300,00 da conta 1 para a conta 2 cobrando tarifa fixa de R$ 10,00.
 8. **Consulta e exportação de extrato** (`GET /api/contas/1/extrato` e `GET /api/contas/1/extrato/exportar`, na pasta `4. Extratos`): permite ver o histórico em JSON ou baixar o extrato formatado passando o parâmetro `formato=TEXTO` ou `formato=CSV`.
 9. **Novos cadastros** (pastas `1. Clientes` e `2. Contas e Chaves PIX`): endpoints para cadastrar novos clientes PF (`POST /api/clientes/pf`) e PJ (`POST /api/clientes/pj`), abrir contas (`POST /api/contas`) e vincular novas chaves PIX (`POST /api/contas/{id}/chaves-pix`).

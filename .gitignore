@@ -18,9 +18,5 @@ target/
 # Sistema Operacional
 .DS_Store
 Thumbs.db
-
-# Formatos alternativos do diagrama (mantendo apenas docs/diagrama-classes.svg)
-docs/diagrama-classes.png
-docs/diagrama-classes.puml
-docs/DIAGRAMA_CLASSES.md
+*.zip
 

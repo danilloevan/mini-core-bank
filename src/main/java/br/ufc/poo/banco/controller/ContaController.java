@@ -43,7 +43,7 @@ public class ContaController {
 
     @GetMapping("/{id}")
     @Operation(summary = "Consultar dados e saldo de uma conta por ID")
-    public ContaResponse buscarPorId(@PathVariable Long id) {
+    public ContaResponse buscarPorId(@PathVariable("id") Long id) {
         return ContaResponse.deEntidade(contaService.buscarPorId(id));
     }
 
@@ -56,7 +56,7 @@ public class ContaController {
 
     @GetMapping("/{id}/chaves-pix")
     @Operation(summary = "Listar chaves PIX vinculadas à conta")
-    public List<ChavePixResponse> listarChavesPix(@PathVariable Long id) {
+    public List<ChavePixResponse> listarChavesPix(@PathVariable("id") Long id) {
         return contaService.listarChavesPixDaConta(id).stream()
                 .map(ChavePixResponse::deEntidade)
                 .toList();
@@ -65,7 +65,7 @@ public class ContaController {
     @PostMapping("/{id}/chaves-pix")
     @Operation(summary = "Cadastrar nova chave PIX para a conta")
     public ResponseEntity<ChavePixResponse> cadastrarChavePix(
-            @PathVariable Long id,
+            @PathVariable("id") Long id,
             @Valid @RequestBody CadastrarChavePixRequest request
     ) {
         ChavePixResponse response = ChavePixResponse.deEntidade(contaService.cadastrarChavePix(id, request));
@@ -74,7 +74,7 @@ public class ContaController {
 
     @GetMapping("/{id}/extrato")
     @Operation(summary = "Consultar histórico de transações (extrato JSON) da conta")
-    public List<TransacaoResponse> consultarExtrato(@PathVariable Long id) {
+    public List<TransacaoResponse> consultarExtrato(@PathVariable("id") Long id) {
         return contaService.consultarHistoricoTransacoes(id).stream()
                 .map(TransacaoResponse::deEntidade)
                 .toList();
@@ -83,8 +83,8 @@ public class ContaController {
     @GetMapping(value = "/{id}/extrato/exportar", produces = MediaType.TEXT_PLAIN_VALUE)
     @Operation(summary = "Exportar extrato da conta em TEXTO ou CSV")
     public String exportarExtrato(
-            @PathVariable Long id,
-            @RequestParam(defaultValue = "TEXTO") String formato
+            @PathVariable("id") Long id,
+            @RequestParam(name = "formato", defaultValue = "TEXTO") String formato
     ) {
         return contaService.exportarExtrato(id, formato);
     }

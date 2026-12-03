@@ -1,9 +1,10 @@
 {
   "info": {
-    "_postman_id": "a1b2c3d4-e5f6-4789-9012-3456789abcde",
+    "_postman_id": "6f94e21a-3b7d-48c5-9e41-80d52b63f190",
     "name": "Mini Core Bank",
-    "description": "Coleção completa de endpoints da API Mini Core Bank (POO / UFC) — Clientes, Contas, Chaves PIX, Transações e Extratos.",
-    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+    "description": "Rotas de teste da API Mini Core Bank (SMD0017 - POO / UFC).",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "29481635"
   },
   "variable": [
     {
@@ -420,7 +421,7 @@
             ],
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"contaOrigemId\": 2,\n  \"chavePixDestino\": \"11222333000181\",\n  \"valor\": 99999.00,\n  \"descricao\": \"Teste de saldo insuficiente\"\n}",
+              "raw": "{\n  \"contaOrigemId\": 3,\n  \"chavePixDestino\": \"12345678909\",\n  \"valor\": 99999.00,\n  \"descricao\": \"Teste de saldo insuficiente\"\n}",
               "options": {
                 "raw": {
                   "language": "json"

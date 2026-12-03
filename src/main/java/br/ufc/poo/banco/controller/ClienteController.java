@@ -39,7 +39,7 @@ public class ClienteController {
 
     @GetMapping("/{id}")
     @Operation(summary = "Buscar cliente por ID")
-    public ClienteResponse buscarPorId(@PathVariable Long id) {
+    public ClienteResponse buscarPorId(@PathVariable("id") Long id) {
         return ClienteResponse.deEntidade(clienteService.buscarPorId(id));
     }
 
