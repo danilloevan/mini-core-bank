@@ -17,8 +17,9 @@ Instruções para subir o ambiente e testar a API do projeto Mini Core Bank (SMD
 docker compose up -d
 ```
 
-O banco foi mapeado na porta `5433` (`localhost:5433`) para evitar conflito caso já exista outra instância do PostgreSQL instalada na máquina usando a porta padrão `5432`. 
-Caso necessário no arquivo docker-compose.yml, na `linha 10` a porta pode ser alterada.
+O banco foi mapeado na porta `5433` (`localhost:5433`) para evitar conflito caso já exista outra instância do PostgreSQL instalada na máquina usando a porta padrão `5432`. Caso precise trocar essa porta, basta alterar na linha `ports` do `docker-compose.yml` (o Spring Boot lê a porta do container automaticamente). 
+
+Caso necessário no arquivo docker-compose.yml, na `linha 10` a porta pode ser alterada trocando `5433` por outra porta disponível.
 
 2. Em seguida, inicie a aplicação Spring Boot:
 
