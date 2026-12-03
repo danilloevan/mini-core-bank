@@ -11,15 +11,10 @@ import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 import java.util.UUID;
 
-/**
- * Subclasse TransacaoPix que herda de Transacao.
- * Possui atributo e método static (Requisito 2.g) e transfere entre contaOrigem e contaDestino.
- */
 @Entity
 @DiscriminatorValue("PIX")
 public class TransacaoPix extends Transacao {
 
-    // Atributo estático (Requisito 2.g)
     public static final BigDecimal LIMITE_NOTURNO_PIX = new BigDecimal("1000.00");
 
     @Column(name = "chave_pix_destino", length = 120)
@@ -38,9 +33,6 @@ public class TransacaoPix extends Transacao {
         this.endToEndId = gerarEndToEndId();
     }
 
-    /**
-     * Método estático utilitário para geração do identificador End-To-End padrão BACEN (Requisito 2.g).
-     */
     public static String gerarEndToEndId() {
         String timestamp = LocalDateTime.now().format(DateTimeFormatter.ofPattern("yyyyMMddHHmmss"));
         String sufixo = UUID.randomUUID().toString().replace("-", "").substring(0, 6).toUpperCase();
@@ -54,6 +46,14 @@ public class TransacaoPix extends Transacao {
         }
         if (this.contaOrigem.getNumeroConta().equals(this.contaDestino.getNumeroConta())) {
             throw new NegocioException("Não é permitido realizar transferência PIX para a própria conta.");
+        }
+        int hora = this.dataHora.getHour();
+        if ((hora >= 22 || hora < 6)
+                && this.contaOrigem.getTitular().isIsentoTarifaPix()
+                && this.valor.compareTo(LIMITE_NOTURNO_PIX) > 0) {
+            throw new NegocioException(
+                    "No horário noturno (22h às 6h), o limite de PIX para Pessoa Física é de R$ " + LIMITE_NOTURNO_PIX + "."
+            );
         }
     }
 

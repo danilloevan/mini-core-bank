@@ -1,10 +1,10 @@
 package br.ufc.poo.banco.controller;
 
-import br.ufc.poo.banco.dto.ContaDtos.AbrirContaRequest;
-import br.ufc.poo.banco.dto.ContaDtos.CadastrarChavePixRequest;
-import br.ufc.poo.banco.dto.ContaDtos.ChavePixResponse;
-import br.ufc.poo.banco.dto.ContaDtos.ContaResponse;
-import br.ufc.poo.banco.dto.TransacaoDtos.TransacaoResponse;
+import br.ufc.poo.banco.dto.AbrirContaRequest;
+import br.ufc.poo.banco.dto.CadastrarChavePixRequest;
+import br.ufc.poo.banco.dto.ChavePixResponse;
+import br.ufc.poo.banco.dto.ContaResponse;
+import br.ufc.poo.banco.dto.TransacaoResponse;
 import br.ufc.poo.banco.service.ContaService;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
@@ -81,7 +81,7 @@ public class ContaController {
     }
 
     @GetMapping(value = "/{id}/extrato/exportar", produces = MediaType.TEXT_PLAIN_VALUE)
-    @Operation(summary = "Exportar extrato formatado via polimorfismo (formatos: TEXTO ou CSV)")
+    @Operation(summary = "Exportar extrato da conta em TEXTO ou CSV")
     public String exportarExtrato(
             @PathVariable Long id,
             @RequestParam(defaultValue = "TEXTO") String formato

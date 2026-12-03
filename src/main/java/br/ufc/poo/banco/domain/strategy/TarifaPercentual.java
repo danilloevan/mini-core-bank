@@ -3,9 +3,6 @@ package br.ufc.poo.banco.domain.strategy;
 import java.math.BigDecimal;
 import java.math.RoundingMode;
 
-/**
- * Estratégia de tarifa percentual com teto máximo (utilizada em PIX comercial de Pessoa Jurídica).
- */
 public class TarifaPercentual implements CalculadoraTarifa {
 
     private final BigDecimal percentual;

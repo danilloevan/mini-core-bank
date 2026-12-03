@@ -7,10 +7,6 @@ import jakarta.persistence.Entity;
 
 import java.time.LocalDate;
 
-/**
- * Subclasse PessoaFisica que herda de Cliente.
- * Demonstra herança, atributo private específico, método estático de validação e polimorfismo.
- */
 @Entity
 @DiscriminatorValue("PF")
 public class PessoaFisica extends Cliente {
@@ -32,15 +28,21 @@ public class PessoaFisica extends Cliente {
         }
     }
 
-    /**
-     * Método estático utilitário (Requisito 2.g do edital: método static).
-     */
     public static boolean validarCpf(String cpf) {
         if (cpf == null) {
             return false;
         }
-        String apenasDigitos = cpf.replaceAll("\\D", "");
-        return apenasDigitos.length() == TAMANHO_CPF && !apenasDigitos.chars().allMatch(c -> c == apenasDigitos.charAt(0));
+        String digitos = cpf.replaceAll("\\D", "");
+        if (digitos.length() != TAMANHO_CPF) {
+            return false;
+        }
+        char primeiro = digitos.charAt(0);
+        for (int i = 1; i < digitos.length(); i++) {
+            if (digitos.charAt(i) != primeiro) {
+                return true;
+            }
+        }
+        return false;
     }
 
     @Override
@@ -50,7 +52,7 @@ public class PessoaFisica extends Cliente {
 
     @Override
     public boolean isIsentoTarifaPix() {
-        return true; // Banco Central: Pessoa Física é isenta de tarifa no PIX comum
+        return true;
     }
 
     @Override

@@ -13,11 +13,6 @@ import jakarta.persistence.Inheritance;
 import jakarta.persistence.InheritanceType;
 import jakarta.persistence.Table;
 
-/**
- * Classe Abstrata Cliente (Hierarquia de Herança 1).
- * Demonstra o uso de classe abstrata, atributos protected para acesso nas subclasses,
- * composição com Endereco e métodos abstratos para polimorfismo.
- */
 @Entity
 @Table(name = "clientes")
 @Inheritance(strategy = InheritanceType.SINGLE_TABLE)
@@ -37,12 +32,10 @@ public abstract class Cliente {
     @Column(name = "email", nullable = false, length = 120)
     protected String email;
 
-    // Relação UML: COMPOSIÇÃO (Endereco não existe sem o Cliente)
     @Embedded
     private Endereco endereco;
 
     protected Cliente() {
-        // Construtor padrão para o JPA
     }
 
     protected Cliente(String nome, String documento, String email, Endereco endereco) {
@@ -50,7 +43,7 @@ public abstract class Cliente {
             throw new NegocioException("O nome do cliente é obrigatório.");
         }
         if (endereco == null) {
-            throw new NegocioException("O endereço do cliente é obrigatório (composição).");
+            throw new NegocioException("O endereço do cliente é obrigatório.");
         }
         this.nome = nome;
         this.documento = documento != null ? documento.replaceAll("\\D", "") : "";
@@ -58,19 +51,10 @@ public abstract class Cliente {
         this.endereco = endereco;
     }
 
-    /**
-     * Método abstrato sobrescrito polimorficamente por PessoaFisica e PessoaJuridica.
-     */
     public abstract boolean validarDocumento();
 
-    /**
-     * Regra polimórfica: Pessoa Física é isenta de tarifa PIX; Pessoa Jurídica paga tarifa percentual.
-     */
     public abstract boolean isIsentoTarifaPix();
 
-    /**
-     * Retorna o identificador textual do tipo de cliente ("PF" ou "PJ").
-     */
     public abstract String obterTipoCliente();
 
     public Long getId() {

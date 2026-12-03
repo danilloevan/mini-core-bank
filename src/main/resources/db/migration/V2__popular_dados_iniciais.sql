@@ -1,31 +1,29 @@
--- ============================================================================
--- V2: CARGA INICIAL DE DADOS PARA DEMONSTRACAO E TESTES IMEDIATOS
--- ============================================================================
+-- Carga inicial de dados para testes
 
--- 1. Agencias
+-- Agências
 INSERT INTO agencias (id, codigo, nome, cidade) VALUES
 (1, '0001', 'Agência Campus Pici', 'Fortaleza'),
 (2, '0002', 'Agência Benfica', 'Fortaleza');
 
--- 2. Clientes (2 Pessoas Fisicas e 1 Pessoa Juridica)
+-- Clientes (2 PF e 1 PJ)
 INSERT INTO clientes (id, tipo_cliente, nome, documento, email, data_nascimento, razao_social, logradouro, cidade, uf, cep) VALUES
 (1, 'PF', 'Maria Silva', '12345678909', 'maria.silva@email.com', '1998-05-14', NULL, 'Av. Humberto Monte, 2977', 'Fortaleza', 'CE', '60440-593'),
 (2, 'PF', 'João Souza', '98765432100', 'joao.souza@email.com', '1995-10-22', NULL, 'Av. da Universidade, 2853', 'Fortaleza', 'CE', '60020-181'),
 (3, 'PJ', 'Tech Ceará Soluções', '11222333000181', 'contato@techceara.com.br', NULL, 'Tech Ceará Soluções Digitais LTDA', 'Rua Sena Madureira, 1000', 'Fortaleza', 'CE', '60055-080');
 
--- 3. Contas Bancarias ja com saldo inicial
+-- Contas bancárias com saldo inicial
 INSERT INTO contas (id, tipo_conta, numero_conta, saldo, status, cliente_id, agencia_id) VALUES
-(1, 'CORRENTE', '00001-9', 3500.00, 'ATIVA', 1, 1),
-(2, 'CORRENTE', '00002-7', 1200.00, 'ATIVA', 2, 2),
-(3, 'EMPRESARIAL', '00003-5', 25000.00, 'ATIVA', 3, 1);
+(1, 'CORRENTE', '00001-7', 3500.00, 'ATIVA', 1, 1),
+(2, 'CORRENTE', '00002-4', 1200.00, 'ATIVA', 2, 2),
+(3, 'EMPRESARIAL', '00003-1', 25000.00, 'ATIVA', 3, 1);
 
--- 4. Chaves PIX pre-cadastradas
+-- Chaves PIX pré-cadastradas
 INSERT INTO chaves_pix (id, tipo, valor, conta_id) VALUES
 (1, 'CPF', '12345678909', 1),
 (2, 'EMAIL', 'joao.souza@email.com', 2),
 (3, 'CNPJ', '11222333000181', 3);
 
--- 5. Transacoes iniciais com comprovantes
+-- Transações iniciais com comprovantes
 INSERT INTO transacoes (
     id, tipo_transacao, valor, tarifa, data_hora, descricao,
     conta_origem_id, conta_destino_id,
@@ -48,7 +46,7 @@ INSERT INTO transacoes (
  1, 2, NULL, NULL, 'joao.souza@email.com', 'E12320261121141500001', NULL,
  'AUTH-PIX-0004', 'PIX de R$ 200.00 (Tarifa: R$ 0.00)', '2026-11-21 14:15:00');
 
--- Ajusta as sequences para que novos registros inseridos pelo JPA nao conflitem com os IDs do seed
+-- Ajusta as sequences para que novos registros inseridos pelo JPA não conflitem com os IDs iniciais
 ALTER TABLE agencias ALTER COLUMN id RESTART WITH 10;
 ALTER TABLE clientes ALTER COLUMN id RESTART WITH 10;
 ALTER TABLE contas ALTER COLUMN id RESTART WITH 10;

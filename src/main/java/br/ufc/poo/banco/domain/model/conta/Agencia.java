@@ -12,11 +12,6 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 
-/**
- * Classe que representa uma Agência Bancária.
- * Relação UML: AGREGAÇÃO com Conta (uma Agência agrega várias Contas, mas as Contas
- * possuem ciclo de vida próprio e podem ser transferidas de agência).
- */
 @Entity
 @Table(name = "agencias")
 public class Agencia {
@@ -34,12 +29,10 @@ public class Agencia {
     @Column(name = "cidade", nullable = false, length = 80)
     private String cidade;
 
-    // Relação UML: AGREGAÇÃO (o--)
     @OneToMany(mappedBy = "agencia")
     private List<Conta> contas = new ArrayList<>();
 
     protected Agencia() {
-        // Construtor padrão para o JPA
     }
 
     public Agencia(String codigo, String nome, String cidade) {

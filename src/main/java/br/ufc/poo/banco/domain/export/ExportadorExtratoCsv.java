@@ -7,9 +7,6 @@ import org.springframework.stereotype.Component;
 import java.time.format.DateTimeFormatter;
 import java.util.List;
 
-/**
- * Implementação polimórfica de ExportadorExtrato para formato CSV (planilhas).
- */
 @Component("exportadorCsv")
 public class ExportadorExtratoCsv implements ExportadorExtrato {
 

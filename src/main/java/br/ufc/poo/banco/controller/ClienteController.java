@@ -1,8 +1,8 @@
 package br.ufc.poo.banco.controller;
 
-import br.ufc.poo.banco.dto.ClienteDtos.ClienteResponse;
-import br.ufc.poo.banco.dto.ClienteDtos.CriarPessoaFisicaRequest;
-import br.ufc.poo.banco.dto.ClienteDtos.CriarPessoaJuridicaRequest;
+import br.ufc.poo.banco.dto.ClienteResponse;
+import br.ufc.poo.banco.dto.CriarPessoaFisicaRequest;
+import br.ufc.poo.banco.dto.CriarPessoaJuridicaRequest;
 import br.ufc.poo.banco.service.ClienteService;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;

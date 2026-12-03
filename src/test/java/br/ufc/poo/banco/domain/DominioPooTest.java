@@ -38,7 +38,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 class DominioPooTest {
 
     @Test
-    @DisplayName("1. Deve validar herança, composição e polimorfismo de Cliente (PessoaFisica e PessoaJuridica)")
+    @DisplayName("Valida cadastro, documento e isenção de tarifa PIX para PF e PJ")
     void deveValidarHerancaEPolimorfismoDeCliente() {
         Endereco endereco = new Endereco("Av. Humberto Monte, 2977", "Fortaleza", "CE", "60440-593");
 
@@ -53,13 +53,12 @@ class DominioPooTest {
         assertFalse(pj.isIsentoTarifaPix());
         assertEquals("PJ", pj.obterTipoCliente());
 
-        // Valida métodos estáticos (Requisito 2.g)
         assertFalse(PessoaFisica.validarCpf("11111111111"));
         assertFalse(PessoaJuridica.validarCnpj("123"));
     }
 
     @Test
-    @DisplayName("2. Deve validar herança, agregação e regras polimórficas de ContaCorrente e ContaEmpresarial")
+    @DisplayName("Valida abertura de ContaCorrente e ContaEmpresarial e vínculo com agência")
     void deveValidarHerancaEPolimorfismoDeConta() {
         Agencia agencia = new Agencia("0001", "Agência Pici", "Fortaleza");
         Endereco endereco = new Endereco("Rua A, 100", "Fortaleza", "CE", "60000-000");
@@ -74,12 +73,12 @@ class DominioPooTest {
         assertEquals(new BigDecimal("10000.00"), contaEmpresarial.obterLimiteSaqueDiario());
         assertEquals(2, agencia.getContas().size());
 
-        // ContaCorrente não pode ter titular PJ
+        // ContaCorrente não aceita titular PJ
         assertThrows(NegocioException.class, () -> new ContaCorrente("00099-1", pj, agencia));
     }
 
     @Test
-    @DisplayName("3. Deve executar polimorficamente Depósito, Saque, PIX (PF/PJ) e TED com CalculadoraTarifa")
+    @DisplayName("Executa depósito, saque, PIX, TED e exportação de extrato")
     void deveExecutarTransacoesPolimorficamente() {
         Agencia agencia = new Agencia("0001", "Agência Pici", "Fortaleza");
         Endereco endereco = new Endereco("Rua B, 200", "Fortaleza", "CE", "60000-000");

@@ -8,10 +8,6 @@ import jakarta.persistence.Entity;
 
 import java.math.BigDecimal;
 
-/**
- * Subclasse TransacaoDeposito que herda de Transacao.
- * Credita o valor diretamente na conta de destino.
- */
 @Entity
 @DiscriminatorValue("DEPOSITO")
 public class TransacaoDeposito extends Transacao {

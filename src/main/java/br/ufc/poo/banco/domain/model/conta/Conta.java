@@ -22,18 +22,12 @@ import jakarta.persistence.Table;
 import java.math.BigDecimal;
 import java.math.RoundingMode;
 
-/**
- * Classe Abstrata Conta (Hierarquia de Herança 2).
- * Possui atributo e método static, atributos protected herdados pelas subclasses,
- * associação simples com Cliente (titular), agregação com Agencia e métodos polimórficos.
- */
 @Entity
 @Table(name = "contas")
 @Inheritance(strategy = InheritanceType.SINGLE_TABLE)
 @DiscriminatorColumn(name = "tipo_conta", discriminatorType = DiscriminatorType.STRING)
 public abstract class Conta {
 
-    // Atributo estático (Requisito 2.g do edital)
     public static final String CODIGO_BANCO = "123";
 
     @Id
@@ -50,18 +44,15 @@ public abstract class Conta {
     @Column(name = "status", nullable = false, length = 20)
     protected StatusConta status;
 
-    // Relação UML: ASSOCIAÇÃO SIMPLES (Conta --> Cliente)
     @ManyToOne(fetch = FetchType.EAGER, optional = false)
     @JoinColumn(name = "cliente_id", nullable = false)
     private Cliente titular;
 
-    // Relação UML: AGREGAÇÃO (Agencia o-- Conta)
     @ManyToOne(fetch = FetchType.EAGER, optional = false)
     @JoinColumn(name = "agencia_id", nullable = false)
     private Agencia agencia;
 
     protected Conta() {
-        // Construtor padrão para o JPA
     }
 
     protected Conta(String numeroConta, Cliente titular, Agencia agencia) {
@@ -85,17 +76,11 @@ public abstract class Conta {
         agencia.adicionarConta(this);
     }
 
-    /**
-     * Método estático utilitário para geração padronizada de número de conta com dígito verificador (Requisito 2.g).
-     */
     public static String gerarNumeroContaFormatado(long sequencial) {
         long digito = (sequencial * 7) % 10;
         return String.format("%05d-%d", sequencial, digito);
     }
 
-    /**
-     * Operação direta de crédito no saldo da conta.
-     */
     public void creditar(BigDecimal valor) {
         validarContaAtiva();
         if (valor == null || valor.compareTo(BigDecimal.ZERO) <= 0) {
@@ -104,9 +89,6 @@ public abstract class Conta {
         this.saldo = this.saldo.add(valor).setScale(2, RoundingMode.HALF_UP);
     }
 
-    /**
-     * Operação direta de débito no saldo da conta.
-     */
     public void debitar(BigDecimal valor) {
         validarContaAtiva();
         if (valor == null || valor.compareTo(BigDecimal.ZERO) <= 0) {
@@ -124,7 +106,6 @@ public abstract class Conta {
         }
     }
 
-    // Métodos abstratos para Polimorfismo nas subclasses ContaCorrente e ContaEmpresarial
     public abstract BigDecimal obterLimiteSaqueDiario();
 
     public abstract BigDecimal obterTarifaManutencao();

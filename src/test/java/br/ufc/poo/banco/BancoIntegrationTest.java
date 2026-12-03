@@ -2,10 +2,10 @@ package br.ufc.poo.banco;
 
 import br.ufc.poo.banco.domain.model.conta.Conta;
 import br.ufc.poo.banco.domain.model.transacao.Transacao;
-import br.ufc.poo.banco.dto.TransacaoDtos.DepositoRequest;
-import br.ufc.poo.banco.dto.TransacaoDtos.PixRequest;
-import br.ufc.poo.banco.dto.TransacaoDtos.SaqueRequest;
-import br.ufc.poo.banco.dto.TransacaoDtos.TedRequest;
+import br.ufc.poo.banco.dto.DepositoRequest;
+import br.ufc.poo.banco.dto.PixRequest;
+import br.ufc.poo.banco.dto.SaqueRequest;
+import br.ufc.poo.banco.dto.TedRequest;
 import br.ufc.poo.banco.service.ContaService;
 import br.ufc.poo.banco.service.TransacaoService;
 import org.junit.jupiter.api.DisplayName;

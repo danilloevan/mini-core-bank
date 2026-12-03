@@ -8,15 +8,10 @@ import jakarta.persistence.Entity;
 
 import java.math.BigDecimal;
 
-/**
- * Subclasse TransacaoTed que herda de Transacao.
- * Possui tarifa fixa padrão (atributo estático) e transfere valores entre contas.
- */
 @Entity
 @DiscriminatorValue("TED")
 public class TransacaoTed extends Transacao {
 
-    // Atributo estático (Requisito 2.g)
     public static final BigDecimal TARIFA_FIXA_PADRAO = new BigDecimal("10.00");
 
     @Column(name = "codigo_banco_destino", length = 10)

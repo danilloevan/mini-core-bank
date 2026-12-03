@@ -5,10 +5,6 @@ import jakarta.persistence.Column;
 import jakarta.persistence.DiscriminatorValue;
 import jakarta.persistence.Entity;
 
-/**
- * Subclasse PessoaJuridica que herda de Cliente.
- * Demonstra herança, atributo private específico, método estático de validação e polimorfismo.
- */
 @Entity
 @DiscriminatorValue("PJ")
 public class PessoaJuridica extends Cliente {
@@ -33,15 +29,21 @@ public class PessoaJuridica extends Cliente {
         }
     }
 
-    /**
-     * Método estático utilitário (Requisito 2.g do edital: método static).
-     */
     public static boolean validarCnpj(String cnpj) {
         if (cnpj == null) {
             return false;
         }
-        String apenasDigitos = cnpj.replaceAll("\\D", "");
-        return apenasDigitos.length() == TAMANHO_CNPJ && !apenasDigitos.chars().allMatch(c -> c == apenasDigitos.charAt(0));
+        String digitos = cnpj.replaceAll("\\D", "");
+        if (digitos.length() != TAMANHO_CNPJ) {
+            return false;
+        }
+        char primeiro = digitos.charAt(0);
+        for (int i = 1; i < digitos.length(); i++) {
+            if (digitos.charAt(i) != primeiro) {
+                return true;
+            }
+        }
+        return false;
     }
 
     @Override
@@ -51,7 +53,7 @@ public class PessoaJuridica extends Cliente {
 
     @Override
     public boolean isIsentoTarifaPix() {
-        return false; // Pessoa Jurídica possui tarifa percentual em transferências PIX comerciais
+        return false;
     }
 
     @Override

@@ -1,10 +1,10 @@
 package br.ufc.poo.banco.controller;
 
-import br.ufc.poo.banco.dto.TransacaoDtos.DepositoRequest;
-import br.ufc.poo.banco.dto.TransacaoDtos.PixRequest;
-import br.ufc.poo.banco.dto.TransacaoDtos.SaqueRequest;
-import br.ufc.poo.banco.dto.TransacaoDtos.TedRequest;
-import br.ufc.poo.banco.dto.TransacaoDtos.TransacaoResponse;
+import br.ufc.poo.banco.dto.DepositoRequest;
+import br.ufc.poo.banco.dto.PixRequest;
+import br.ufc.poo.banco.dto.SaqueRequest;
+import br.ufc.poo.banco.dto.TedRequest;
+import br.ufc.poo.banco.dto.TransacaoResponse;
 import br.ufc.poo.banco.service.TransacaoService;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
@@ -18,7 +18,7 @@ import org.springframework.web.bind.annotation.RestController;
 
 @RestController
 @RequestMapping("/api/transacoes")
-@Tag(name = "3. Transações Financeiras", description = "Operações de Depósito, Saque, PIX e TED com execução polimórfica")
+@Tag(name = "3. Transações Financeiras", description = "Operações de Depósito, Saque, PIX e TED")
 public class TransacaoController {
 
     private final TransacaoService transacaoService;
@@ -35,7 +35,7 @@ public class TransacaoController {
     }
 
     @PostMapping("/saque")
-    @Operation(summary = "Realizar saque em conta (respeita limite polimórfico da ContaCorrente ou ContaEmpresarial)")
+    @Operation(summary = "Realizar saque em conta (respeita o limite diário da conta)")
     public ResponseEntity<TransacaoResponse> realizarSaque(@Valid @RequestBody SaqueRequest request) {
         TransacaoResponse response = TransacaoResponse.deEntidade(transacaoService.realizarSaque(request));
         return ResponseEntity.status(HttpStatus.CREATED).body(response);

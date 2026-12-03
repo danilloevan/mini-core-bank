@@ -12,10 +12,10 @@ import br.ufc.poo.banco.domain.strategy.CalculadoraTarifa;
 import br.ufc.poo.banco.domain.strategy.TarifaFixa;
 import br.ufc.poo.banco.domain.strategy.TarifaIsenta;
 import br.ufc.poo.banco.domain.strategy.TarifaPercentual;
-import br.ufc.poo.banco.dto.TransacaoDtos.DepositoRequest;
-import br.ufc.poo.banco.dto.TransacaoDtos.PixRequest;
-import br.ufc.poo.banco.dto.TransacaoDtos.SaqueRequest;
-import br.ufc.poo.banco.dto.TransacaoDtos.TedRequest;
+import br.ufc.poo.banco.dto.DepositoRequest;
+import br.ufc.poo.banco.dto.PixRequest;
+import br.ufc.poo.banco.dto.SaqueRequest;
+import br.ufc.poo.banco.dto.TedRequest;
 import br.ufc.poo.banco.repository.ChavePixRepository;
 import br.ufc.poo.banco.repository.ContaRepository;
 import br.ufc.poo.banco.repository.TransacaoRepository;
@@ -55,7 +55,6 @@ public class TransacaoService {
                 request.descricao() != null ? request.descricao() : "Depósito em conta"
         );
 
-        // Execução polimórfica com TarifaIsenta
         transacao.executar(new TarifaIsenta());
 
         contaRepository.save(contaDestino);
@@ -73,7 +72,6 @@ public class TransacaoService {
                 request.descricao() != null ? request.descricao() : "Saque em terminal"
         );
 
-        // Execução polimórfica com TarifaIsenta
         transacao.executar(new TarifaIsenta());
 
         contaRepository.save(contaOrigem);
@@ -97,9 +95,7 @@ public class TransacaoService {
                 request.descricao() != null ? request.descricao() : "Transferência PIX para " + contaDestino.getTitular().getNome()
         );
 
-        // Polimorfismo duplo:
-        // 1. Consulta polimorficamente se o cliente titular (PF ou PJ) é isento de tarifa PIX
-        // 2. Seleciona polimorficamente a implementação de CalculadoraTarifa (TarifaIsenta ou TarifaPercentual)
+        // PF é isento no PIX; PJ paga tarifa percentual limitada ao teto
         CalculadoraTarifa calculadora = contaOrigem.getTitular().isIsentoTarifaPix()
                 ? new TarifaIsenta()
                 : new TarifaPercentual(ALIQUOTA_PIX_PJ, TETO_PIX_PJ);
@@ -124,7 +120,6 @@ public class TransacaoService {
                 request.descricao() != null ? request.descricao() : "Transferência TED para " + contaDestino.getTitular().getNome()
         );
 
-        // Execução polimórfica com TarifaFixa padrão de TED (R$ 10,00)
         CalculadoraTarifa calculadora = new TarifaFixa(TransacaoTed.TARIFA_FIXA_PADRAO);
         transacao.executar(calculadora);
 

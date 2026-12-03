@@ -3,10 +3,6 @@ package br.ufc.poo.banco.domain.model.cliente;
 import jakarta.persistence.Column;
 import jakarta.persistence.Embeddable;
 
-/**
- * Classe que representa o Endereço de um Cliente.
- * Relação UML: COMPOSIÇÃO com Cliente (o Endereço é parte integrante do Cliente).
- */
 @Embeddable
 public class Endereco {
 
@@ -23,7 +19,6 @@ public class Endereco {
     private String cep;
 
     protected Endereco() {
-        // Construtor padrão exigido pelo JPA
     }
 
     public Endereco(String logradouro, String cidade, String uf, String cep) {

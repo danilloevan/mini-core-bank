@@ -9,8 +9,8 @@ import br.ufc.poo.banco.domain.model.conta.Conta;
 import br.ufc.poo.banco.domain.model.conta.ContaCorrente;
 import br.ufc.poo.banco.domain.model.conta.ContaEmpresarial;
 import br.ufc.poo.banco.domain.model.transacao.Transacao;
-import br.ufc.poo.banco.dto.ContaDtos.AbrirContaRequest;
-import br.ufc.poo.banco.dto.ContaDtos.CadastrarChavePixRequest;
+import br.ufc.poo.banco.dto.AbrirContaRequest;
+import br.ufc.poo.banco.dto.CadastrarChavePixRequest;
 import br.ufc.poo.banco.repository.AgenciaRepository;
 import br.ufc.poo.banco.repository.ChavePixRepository;
 import br.ufc.poo.banco.repository.ClienteRepository;
@@ -112,9 +112,6 @@ public class ContaService {
         return transacaoRepository.buscarExtratoPorContaId(contaId);
     }
 
-    /**
-     * Demonstra polimorfismo e dependência com a interface ExportadorExtrato.
-     */
     @Transactional(readOnly = true)
     public String exportarExtrato(Long contaId, String formato) {
         Conta conta = buscarPorId(contaId);

@@ -7,10 +7,6 @@ import jakarta.persistence.Entity;
 
 import java.math.BigDecimal;
 
-/**
- * Subclasse ContaCorrente que herda de Conta.
- * Voltada para clientes Pessoa Física (PF).
- */
 @Entity
 @DiscriminatorValue("CORRENTE")
 public class ContaCorrente extends Conta {

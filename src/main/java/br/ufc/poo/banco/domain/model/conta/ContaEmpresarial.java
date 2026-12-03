@@ -7,10 +7,6 @@ import jakarta.persistence.Entity;
 
 import java.math.BigDecimal;
 
-/**
- * Subclasse ContaEmpresarial que herda de Conta.
- * Voltada para clientes Pessoa Jurídica (PJ), com limite de saque superior.
- */
 @Entity
 @DiscriminatorValue("EMPRESARIAL")
 public class ContaEmpresarial extends Conta {

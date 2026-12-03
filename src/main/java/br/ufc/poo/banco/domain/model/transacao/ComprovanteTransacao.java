@@ -7,11 +7,6 @@ import java.math.BigDecimal;
 import java.time.LocalDateTime;
 import java.util.UUID;
 
-/**
- * Classe que representa o Comprovante de uma Transação.
- * Relação UML: COMPOSIÇÃO com Transacao (o comprovante nasce junto com a execução da transação
- * e não existe separadamente dela).
- */
 @Embeddable
 public class ComprovanteTransacao {
 
@@ -25,7 +20,6 @@ public class ComprovanteTransacao {
     private LocalDateTime emitidoEm;
 
     protected ComprovanteTransacao() {
-        // Construtor padrão para o JPA
     }
 
     public ComprovanteTransacao(String tipoOperacao, BigDecimal valor, BigDecimal tarifa) {

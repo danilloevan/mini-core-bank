@@ -8,10 +8,6 @@ import jakarta.persistence.Entity;
 
 import java.math.BigDecimal;
 
-/**
- * Subclasse TransacaoSaque que herda de Transacao.
- * Valida polimorficamente o limite de saque diário da conta e debita o valor + tarifa.
- */
 @Entity
 @DiscriminatorValue("SAQUE")
 public class TransacaoSaque extends Transacao {
@@ -33,7 +29,6 @@ public class TransacaoSaque extends Transacao {
         if (this.contaOrigem == null) {
             throw new NegocioException("A conta de origem é obrigatória para realizar um saque.");
         }
-        // Chamada polimórfica: ContaCorrente retorna R$ 2.000,00; ContaEmpresarial retorna R$ 10.000,00
         BigDecimal limiteConta = this.contaOrigem.obterLimiteSaqueDiario();
         if (this.valor.compareTo(limiteConta) > 0) {
             throw new NegocioException(String.format(

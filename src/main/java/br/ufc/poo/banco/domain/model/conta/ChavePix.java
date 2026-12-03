@@ -13,10 +13,6 @@ import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
 import jakarta.persistence.Table;
 
-/**
- * Classe que representa uma Chave PIX vinculada a uma Conta.
- * Relação UML: ASSOCIAÇÃO SIMPLES (ChavePix --> Conta).
- */
 @Entity
 @Table(name = "chaves_pix")
 public class ChavePix {
@@ -32,13 +28,11 @@ public class ChavePix {
     @Column(name = "valor", nullable = false, unique = true, length = 120)
     private String valor;
 
-    // Relação UML: ASSOCIAÇÃO SIMPLES com Conta
     @ManyToOne(fetch = FetchType.EAGER, optional = false)
     @JoinColumn(name = "conta_id", nullable = false)
     private Conta conta;
 
     protected ChavePix() {
-        // Construtor padrão para o JPA
     }
 
     public ChavePix(TipoChavePix tipo, String valor, Conta conta) {
