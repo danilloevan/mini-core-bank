@@ -11,25 +11,35 @@ Instruções para subir o ambiente e testar a API do projeto Mini Core Bank (SMD
 
 ## 2. Subindo o banco de dados e a aplicação
 
-1. Na raiz do projeto, suba o banco PostgreSQL pelo Docker:
+### Passo 1: Subir o PostgreSQL no Docker
+
+Na raiz do projeto, execute:
 
 ```bash
 docker compose up -d
 ```
 
-O banco foi mapeado na porta `5433` (`localhost:5433`) para evitar conflito caso já exista outra instância do PostgreSQL instalada na máquina usando a porta padrão `5432`. Caso precise trocar essa porta, basta alterar na linha `ports` do `docker-compose.yml` (o Spring Boot lê a porta do container automaticamente). 
+O banco foi mapeado na porta `5433` (`localhost:5433`) para evitar conflito caso já exista outro PostgreSQL instalado na máquina usando a porta padrão `5432`. Caso necessário, no arquivo `docker-compose.yml` (linha 10) essa porta pode ser alterada trocando `5433` por outra porta livre, e o Spring Boot detecta a nova porta do container automaticamente.
 
-Caso necessário no arquivo docker-compose.yml, na `linha 10` a porta pode ser alterada trocando `5433` por outra porta disponível.
+### Passo 2: Iniciar a aplicação (Terminal ou Eclipse)
 
-2. Em seguida, inicie a aplicação Spring Boot pelo terminal:
+**Pelo terminal:**
+
+Na raiz do projeto (onde está o `pom.xml`), rode:
 
 ```bash
 mvn spring-boot:run
 ```
 
-*(Caso prefira rodar pelo **Eclipse**, importe a pasta via `File -> Import -> Maven -> Existing Maven Projects` e execute `MiniCoreBankApplication.java` com `Run As -> Java Application`).*
+**Pelo Eclipse:**
 
-A API ficará disponível em `http://localhost:8080`.
+1. Com o container do banco já rodando, abra o Eclipse (configurado com JDK 21) e vá em `File -> Import...`.
+2. Expanda a opção `Maven`, selecione `Existing Maven Projects` e clique em `Next`.
+3. Em `Root Directory`, clique em `Browse...` e escolha a pasta raiz do projeto (`mini_core_bank`, onde fica o `pom.xml`). Confirme se o `pom.xml` está marcado na lista e clique em `Finish`.
+4. Aguarde o Eclipse baixar as dependências do Maven (barra de progresso no canto inferior direito). Se o projeto acusar versão de Java diferente na primeira vez, verifique se o JDK 21 está selecionado em `Window -> Preferences -> Java -> Installed JREs` e depois clique com o botão direito no projeto -> `Maven -> Update Project...`.
+5. No `Package Explorer`, abra `src/main/java` -> pacote `br.ufc.poo.banco`, clique com o botão direito diretamente no arquivo `MiniCoreBankApplication.java` e escolha `Run As -> Java Application`. (Atenção: se você clicar na raiz do projeto e o Eclipse abrir a janela *Select Java Application*, escolha `MiniCoreBankApplication - br.ufc.poo.banco`).
+
+Depois que a aplicação subir, a API ficará disponível em `http://localhost:8080`.
 
 ### Dados carregados inicialmente
 
@@ -69,8 +79,12 @@ http://localhost:8080/swagger-ui.html
 
 ## 4. Executando os testes automatizados
 
-Os testes unitários e de integração usam banco H2 em memória com as migrations do Flyway, então não exigem que o Docker esteja rodando:
+Os testes unitários e de integração usam banco H2 em memória com as migrations do Flyway, então não exigem que o Docker esteja rodando.
+
+Pelo terminal:
 
 ```bash
 mvn clean test
 ```
+
+Pelo Eclipse: clique com o botão direito sobre `src/test/java` (ou sobre a raiz do projeto) e vá em `Run As -> JUnit Test`.
